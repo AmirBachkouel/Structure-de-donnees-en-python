@@ -11,15 +11,23 @@ class SinglyLLNode(Generic[T]):
         self.nxt = nxt
 
 class Stack(Generic[T]):
-    def __init__(self) -> None:
+    def __init__(self, items: Iterable[] = ()) -> None:
         self._size: int = 0
         self.head: Optional[SinglyLLNode[T]] = None
+        for item in items:
+            self.push(item)
         
     def is_empty(self) -> bool:
         return self._size == 0 
 
-    def size(self) -> int:
+    def __len__(self) -> int:
         return self._size
+        
+    def __iter__(self) -> Iterator[T]:
+        counter: Optional[SinglyLLNode[T]] = self.head
+        while counter is not None:
+            yield counter.data
+            counter = counter.nxt
     
     def push(self, data: T) -> None:
         node: SinglyLLNode = SinglyLLNode(data, self.head)
@@ -42,21 +50,7 @@ class Stack(Generic[T]):
         
         return self.head.data
         
-    def printStack(self) -> None:
-        counter: SinglyLLNode = self.head
-        stack: list[T] = []
-        while counter:
-            stack.append(counter.data)
-            counter = counter.nxt
+    def __str__(self) -> None:
+        items = " ".join(str(item) for item in reversed(list(self)))
+        return f"Stack: [ {items} ]"
         
-        print("Stack: [ ", end='')
-        for i in range(self._size):
-            print(f"{stack[self._size -i -1]} ", end='')
-        print(']')
-        
-"""s: Stack[int] = Stack()
-for n in (1,2,3):
-    s.push(n)
-s.printStack()
-print(s.pop())
-print(s.size())"""
