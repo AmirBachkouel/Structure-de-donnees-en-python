@@ -1,19 +1,11 @@
-from typing import TypeVar, Generic, Optional
+from typing import TypeVar, Optional, Generic
+from nodes import SinglyLLNode
 T = TypeVar('T')
 
-class SinglyLLNode(Generic[T]):
-    def __init__(
-            self, 
-            data: T, 
-            nxt: Optional[SinglyLLNode[T]]=None
-        ) -> None:
-        self.data = data
-        self.nxt = nxt
-
 class Stack(Generic[T]):
-    def __init__(self, items: Iterable[] = ()) -> None:
+    def __init__(self, items: Iterable[T] = ()) -> None:
         self._size: int = 0
-        self.head: Optional[SinglyLLNode[T]] = None
+        self.front: Optional[SinglyLLNode[T]] = None
         for item in items:
             self.push(item)
         
@@ -24,33 +16,32 @@ class Stack(Generic[T]):
         return self._size
         
     def __iter__(self) -> Iterator[T]:
-        counter: Optional[SinglyLLNode[T]] = self.head
+        counter: Optional[SinglyLLNode[T]] = self.front
         while counter is not None:
             yield counter.data
             counter = counter.nxt
     
     def push(self, data: T) -> None:
-        node: SinglyLLNode = SinglyLLNode(data, self.head)
-        self.head = node
+        node: SinglyLLNode = SinglyLLNode(data, self.front)
+        self.front = node
         self._size += 1
     
     def pop(self) -> Optional[T]:
-        if self.head is None:
+        if self.front is None:
             raise IndexError("pop from empty stack")
             
-        data: T = self.head.data
-        self.head = self.head.nxt
+        data: T = self.front.data
+        self.front = self.front.nxt
         self._size -= 1
         
         return data
         
     def peek(self) -> Optional[T]:
-        if self.head is None:
+        if self.front is None:
             raise IndexError("peek from empty stack")
         
-        return self.head.data
+        return self.front.data
         
-    def __str__(self) -> None:
+    def __str__(self) -> str:
         items = " ".join(str(item) for item in reversed(list(self)))
         return f"Stack: [ {items} ]"
-        
