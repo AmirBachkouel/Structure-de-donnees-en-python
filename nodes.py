@@ -14,6 +14,7 @@ class DoublyLLNode(Generic[T]):
     def __init__(
             self, 
             data: T, 
+            prev: Optional[SinglyLLNode[T]]=None,
             nxt: Optional[SinglyLLNode[T]]=None
         ) -> None:
         self.data = data

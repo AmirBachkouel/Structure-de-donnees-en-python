@@ -1,4 +1,4 @@
-from typing import TypeVar, Generic, Optional
+from typing import TypeVar, Generic, Optional, Iterable, Iterator
 from nodes import SinglyLLNode
 T = TypeVar('T')
 
@@ -17,7 +17,7 @@ class Queue(Generic[T]):
         self.front: Optional[SinglyLLNode[T]] = None
         self.back: Optional[SinglyLLNode[T]] = None
         for item in items:
-            self.queue(item)
+            self.enqueue(item)
         
     def is_empty(self) -> bool:
         return self._size == 0 
@@ -31,7 +31,7 @@ class Queue(Generic[T]):
             yield counter.data
             counter = counter.nxt
     
-    def queue(self, data: T) -> None:
+    def enqueue(self, data: T) -> None:
         node: SinglyLLNode[T] = SinglyLLNode(data)
         
         if self.front is None:
@@ -61,5 +61,5 @@ class Queue(Generic[T]):
         return self.front.data
         
     def __str__(self) -> str:
-        items = " ".join(str(item) for item in list(self))
+        items = " ".join(str(item) for item in self)
         return f"Queue: [ {items} ]"    
