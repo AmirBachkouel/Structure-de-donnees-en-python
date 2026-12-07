@@ -22,7 +22,7 @@ class Stack(Generic[T]):
             counter = counter.nxt
     
     def push(self, data: T) -> None:
-        node: SinglyLLNode = SinglyLLNode(data, self.front)
+        node: SinglyLLNode[T] = SinglyLLNode(data, self.front)
         self.front = node
         self._size += 1
     
